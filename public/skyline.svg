@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="282" viewBox="0 0 660 282" fill="none">
+<defs>
+<pattern id="lines" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M0 1h5M1 1v5" stroke="#ae8bd0" stroke-width=".65"/></pattern>
+<pattern id="glass" width="7" height="4" patternUnits="userSpaceOnUse"><path d="M1 0v4M3 0v4M0 1h7" stroke="#a581c9" stroke-width=".65"/></pattern>
+<pattern id="stripe" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 0v5" stroke="#ac82d5" stroke-width="1.5"/></pattern>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".48" stop-color="white"/></linearGradient>
+<mask id="edge"><rect width="660" height="282" fill="url(#fade)"/></mask>
+</defs>
+<g mask="url(#edge)" stroke="#a77bcc" stroke-linejoin="round" stroke-width="1">
+<g opacity=".5"><path d="M0 176h45v-42h17v-17h23v60h29v-56h20v-17h34v42h27V89h11V74h13v15h11v43h77V82h34v53h67v-32h80v-7h21V65h25v47h21V85h37v85h22V78h25v57h40" fill="#e5d7f5"/>
+<path d="M80 79h81m-60-9h30m68-20h67m-44-7h73m148 19h78M541 34h67M60 100h47M365 38h36"/>
+<path d="M175 83q4-2 9 2 4-6 10-5m119-26q5 0 9 4 2-6 10-7m-30 18q5 0 7 3 4-5 9-5m137-35q7-1 10 4 4-7 11-7"/></g>
+<g fill="#f4eefe">
+<path d="M87 214v-77l40-17 20 8v86z"/><path d="M127 120v94h20v-86z" fill="url(#lines)"/>
+<path d="M151 214V98l31-11 13 5v122z"/><path d="M151 98l31-11v127h-31z" fill="url(#stripe)"/>
+<path d="M218 214v-98l51-28 44 21v105z"/><path d="M269 88v126h44V109z" fill="url(#lines)"/>
+<path d="M225 118l38-20v116h-38z" fill="url(#stripe)"/>
+<path d="M335 214V90l28-16 25 10v130z"/><path d="M363 74v140h25V84z" fill="url(#stripe)"/>
+<path d="M394 198V55l18-5V27l34-12v183z"/><path d="M446 15l19 14v169h-19z" fill="#decbf3"/>
+<path d="M416 32l26-10v176h-26zm-18 27 14-4v143h-14z" fill="url(#stripe)"/>
+<path d="M450 23l11 9v166h-11z" fill="url(#glass)"/>
+<path d="M484 205V98l26-12 31 10v109z"/><path d="M510 86v119h31V96z" fill="url(#lines)"/>
+<path d="M538 210V64l42-16 29 10v152z"/><path d="M538 64l42-16v162h-42z" fill="url(#glass)"/><path d="M586 57l18 6v147h-18z" fill="url(#stripe)"/>
+<path d="M612 208V109l40-23 20 6v116z" fill="#e8d8f6"/>
+<path d="M303 205V127l46-25 58 12v91z"/><path d="M349 102v103h58v-91z" fill="url(#glass)"/>
+<path d="M425 208v-88l54-19 27 16v91z"/><path d="M431 123l43-15v100h-43zm48-22 27 16v91h-27z" fill="url(#lines)"/>
+<path d="M559 203v-84l43-12 41 17v79z"/><path d="M602 107v96h41v-79z" fill="url(#stripe)"/>
+</g></g></svg>
