@@ -2,8 +2,8 @@
 
 **User:** Anonymous  
 **Created:** 12/29/2026 22:59:29  
-**Updated:** 12/29/2026 23:45:35  
-**Exported:** 12/29/2026 23:46:40  
+**Updated:** 12/30/2026 12:30:41  
+**Exported:** 12/30/2026 12:31:29  
 **Link:** [https://chatgpt.com/c/6b33edf9-2d2c-83ec-a4f2-5910fd694c26](https://chatgpt.com/c/6b33edf9-2d2c-83ec-a4f2-5910fd694c26)  
 
 ## Prompt:
@@ -1543,7 +1543,7 @@ npm run build
 ## Prompt:
 12/29/2026, 11:34:38 PM
 
-![image.webp](https://chatgpt.com/backend-api/estuary/content?id=file_00000000899892119597e25d91714cee&ts=499602&p=fs&cid=1&sig=defc9767472e19df0e44a3d9b4c4342ed6848dbf5c8be98bf5fa407cde3dee42&v=0)
+![image.webp](https://chatgpt.com/backend-api/estuary/content?id=file_00000000899892119597e25d91714cee&ts=499615&p=fs&cid=1&sig=72d01a470afa124fce320eacb85cd79ac6b5bf892d7d8ab29151f540f9077bdd&v=0)
 
 take this image as a reference and rebuild the UI/UX same as attached format of search pattern
 
@@ -1734,6 +1734,65 @@ npm run build
 **My assessment\:** The search engine is now substantially more efficient for exact CIN searches and protected against pathological input. The main outstanding requirement is completing dependency installation and verifying the full production build and Vitest suite on your machine.
 
 - `filesure-company-search-audited.zip`
+
+## Prompt:
+12/30/2026, 12:29:59 PM
+
+Add the similarity index where the similarity property to the result component and included the percentage display and separate the weak matches from strong results and include a verification warning also.
+
+## Response:
+12/30/2026, 12:30:01 PM · gpt-6
+
+> **Inspecting Project Files from Zip**
+>
+>
+> ****
+>
+> 
+>
+> **Updated CompanyMatch similarity scoring UI and packaged project zip**
+>
+> 
+>
+> Worked for 31s
+
+Implemented the similarity index and updated the search results UI.
+
+(Implemented)
+
+### 1\. Similarity percentage
+
+Every search result now includes a `similarity` property, displayed with a percentage and visual progress bar.
+
+### 2\. Separate match categories
+
+**Strong matches** (80–100%)
+
+Exact, normalized, prefix and strong name matches.
+
+---
+
+**Possible matches** (Below 80%)
+
+Fuzzy matches, separated for manual verification.
+
+### 3\. Verification warning
+
+Approximate CIN matches and weak matches now display\:
+
+- Warning to verify the company name.
+- Warning to confirm the CIN.
+- Explanation of why the match was returned.
+
+### 4\. Updated project
+
+[Download FileSure with similarity scoring](sandbox:/mnt/data/filesure-company-search-similarity.zip)
+
+**Important technical detail\:** Similarity percentages are deterministic relevance scores based on match type and edit distance. They are not statistically validated probabilities of company identity. The 80% threshold is a configurable starting point.
+
+The ZIP integrity check passed. The full production build and browser testing have not been rerun.
+
+- `filesure-company-search-similarity.zip`
 
 
 
