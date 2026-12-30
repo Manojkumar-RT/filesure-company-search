@@ -56,7 +56,7 @@ function App() {
   const tips = useRef<HTMLDialogElement>(null)
   const query = v.q.trim()
   const filtered = Boolean(v.state || v.status)
-  const { hits, hint, suggestions } = useMemo(() => search(index, query), [query])
+  const { hits, hint, suggestions, similar } = useMemo(() => search(index, query), [query])
   const order = sort || (query ? 'Relevance' : 'Name A–Z')
   const scope = hits.filter((h) => !v.saved || saved.includes(h.company.cin))
   const visible = scope.filter((h) => matches(h.company, v))
@@ -65,9 +65,20 @@ function App() {
   if (order === 'Newest first') visible.sort((a, b) => b.company.date.localeCompare(a.company.date))
   if (order === 'Oldest first') visible.sort((a, b) => a.company.date.localeCompare(b.company.date))
   if (order === 'Highest capital') visible.sort((a, b) => b.company.capital - a.company.capital)
+  const alternatives = similar.filter(
+    (h) => (!v.saved || saved.includes(h.company.cin)) && matches(h.company, v),
+  )
   const total = visible.length
+  const [extra, setExtra] = useState(0)
+  const fallback = !hits.length && alternatives.length > 0
+  const hiddenSimilar = !hits.length && similar.length > 0 && !alternatives.length
+  const shown = Math.max(
+    fallback ? (alternatives[0].matchedField === 'company_number' ? 5 : 20) : 0,
+    extra,
+  )
   useEffect(() => {
     setLimit(20)
+    setExtra(0)
   }, [v, sort])
   useEffect(() => {
     setSort('')
@@ -238,7 +249,8 @@ function App() {
         <section className="wrap directory" aria-label="Company results">
           <div className="bar">
             <h2>
-              {title} <span>{total}</span>
+              {fallback ? 'Possible matches' : title}{' '}
+              <span>{fallback ? alternatives.length : total}</span>
             </h2>
             {total > 1 && (
               <Select
@@ -251,14 +263,16 @@ function App() {
             )}
           </div>
           <div className="sr" role="status" aria-live="polite">
-            {hint ||
-              total +
-                (total === 1 ? ' company. ' : ' companies. ') +
-                (scope.length - total) +
-                ' hidden by filters.'}
+            {fallback
+              ? alternatives.length + ' possible matches. Verify the CIN.'
+              : hint ||
+                total +
+                  (total === 1 ? ' company. ' : ' companies. ') +
+                  (scope.length - total) +
+                  ' hidden by filters.'}
           </div>
           {warning && <p>{warning}</p>}
-          {total > 0 ? (
+          {fallback || hiddenSimilar ? null : total > 0 ? (
             <>
               <Results hits={visible.slice(0, limit)} saved={saved} toggle={toggle} />
               <div className="more">
@@ -319,6 +333,56 @@ function App() {
                 Browse all companies
               </button>
             </div>
+          )}
+          {alternatives.length > 0 && (
+            <div className="similar">
+              {!fallback && !shown && (
+                <button className="link" onClick={() => setExtra(20)}>
+                  Show {alternatives.length} lower-similarity{' '}
+                  {alternatives.length === 1 ? 'match' : 'matches'}
+                </button>
+              )}
+              {shown > 0 && (
+                <>
+                  {!fallback && (
+                    <h2>
+                      Other possible matches <span>{alternatives.length}</span>
+                    </h2>
+                  )}
+                  <p>
+                    {fallback ? 'No close match. ' : ''}Showing spelling similarities of 30% or
+                    more, closest first. Check the full CIN before choosing.
+                  </p>
+                  {fallback && suggestions.length > 0 && (
+                    <div className="samples">
+                      <span>Did you mean</span>
+                      {suggestions.map((s) => (
+                        <button key={s} onClick={() => retry(s)}>
+                          {s}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <Results hits={alternatives.slice(0, shown)} saved={saved} toggle={toggle} />
+                  <div className="more">
+                    Showing {Math.min(shown, alternatives.length)} of {alternatives.length}
+                    {shown < alternatives.length && (
+                      <button onClick={() => setExtra(shown + 20)}>
+                        Show more possible matches
+                      </button>
+                    )}
+                    {!fallback && (
+                      <button onClick={() => setExtra(0)}>Hide possible matches</button>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+          {hiddenSimilar && (
+            <button className="link" onClick={() => change({ ...clear, saved: false })}>
+              Show {similar.length} possible matches outside this selection
+            </button>
           )}
         </section>
       </main>

@@ -1,7 +1,7 @@
 import { distance } from './distance.ts'
 import { legal, type Name } from './normalize.ts'
 export type MatchType =
-  'all' | 'exact' | 'equivalent' | 'core' | 'prefix' | 'tokens' | 'partial' | 'fuzzy'
+  'all' | 'exact' | 'equivalent' | 'core' | 'prefix' | 'tokens' | 'partial' | 'fuzzy' | 'similar'
 export function score(rank: number, matchType: MatchType, editDistance = 0) {
   return { rank, matchType, editDistance }
 }
@@ -61,7 +61,7 @@ export function rankName(
     total += cost
     if (total > 2) return
   }
-  // Prefer the closer business name when only an extra 'India' separates candidates.
+  // Prefer the closer business name when only an extra candidates.
   const extra = available.has('india') ? 0.25 : 0
   return total ? score(12 + penalty + extra, 'fuzzy', total) : score(8 + penalty + extra, 'tokens')
 }

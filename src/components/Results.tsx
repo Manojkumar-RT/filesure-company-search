@@ -62,62 +62,71 @@ export function Results({ hits, saved, toggle }: Props) {
         <span>Paid-up capital</span>
       </div>
       <ul>
-        {hits.map(({ company: c, matchedAlias, matchedField, matchType, highlightRanges }) => {
-          const pinned = saved.includes(c.cin)
-          const isId = matchedField === 'company_number'
-          return (
-            <li className="grid row" key={c.cin}>
-              <div className="identity">
-                <span className="building">
-                  <Building2 size={21} strokeWidth={1.7} />
-                </span>
-                <div>
-                  <h3>
-                    <Mark text={c.name} ranges={matchedField === 'name' ? highlightRanges : []} />
-                  </h3>
-                  <div className="cin">
-                    <code>
-                      <Mark text={c.cin} ranges={isId ? highlightRanges : []} />
-                    </code>
-                    <CopyCIN cin={c.cin} />
+        {hits.map(
+          ({ company: c, matchedAlias, matchedField, matchType, similarity, highlightRanges }) => {
+            const pinned = saved.includes(c.cin)
+            const isId = matchedField === 'company_number'
+            return (
+              <li className="grid row" key={c.cin}>
+                <div className="identity">
+                  <span className="building">
+                    <Building2 size={21} strokeWidth={1.7} />
+                  </span>
+                  <div>
+                    <h3>
+                      <Mark text={c.name} ranges={matchedField === 'name' ? highlightRanges : []} />
+                    </h3>
+                    <div className="cin">
+                      <code>
+                        <Mark text={c.cin} ranges={isId ? highlightRanges : []} />
+                      </code>
+                      <CopyCIN cin={c.cin} />
+                    </div>
+                    {c.aliases.map((a) => (
+                      <div className="former" key={a}>
+                        Formerly{' '}
+                        <Mark text={a} ranges={matchedAlias === a ? highlightRanges : []} />
+                      </div>
+                    ))}
+                    {similarity !== undefined && (
+                      <div className="approx">
+                        {Math.floor(similarity)}% {isId ? 'CIN' : 'name'} similarity
+                        {matchedAlias ? ' · Former name' : ''} · Verify CIN
+                      </div>
+                    )}
+                    {matchType === 'fuzzy' && (
+                      <div className="approx">
+                        {isId ? 'Possible CIN match · Verify the number' : 'Similar spelling'}
+                      </div>
+                    )}
                   </div>
-                  {c.aliases.map((a) => (
-                    <div className="former" key={a}>
-                      Formerly <Mark text={a} ranges={matchedAlias === a ? highlightRanges : []} />
-                    </div>
-                  ))}
-                  {matchType === 'fuzzy' && (
-                    <div className="approx">
-                      {isId ? 'Possible CIN match · Verify the number' : 'Similar spelling'}
-                    </div>
-                  )}
                 </div>
-              </div>
-              <div className="state">{c.state}</div>
-              <div className="status">
-                <span data-status={c.status}>{c.status}</span>
-              </div>
-              <div className="date">
-                <small>Incorporated </small>
-                {date.format(new Date(c.date))}
-              </div>
-              <div className="capital">
-                <small>Paid-up capital </small>
-                {rupees.format(c.capital)}
-              </div>
-              <button
-                type="button"
-                className="bookmark"
-                onClick={() => toggle(c.cin)}
-                aria-label={(pinned ? 'Remove ' : 'Save ') + c.name + ' ' + c.cin}
-                aria-pressed={pinned}
-                title={pinned ? 'Remove from saved' : 'Save company'}
-              >
-                <Bookmark size={19} fill={pinned ? 'currentColor' : 'none'} />
-              </button>
-            </li>
-          )
-        })}
+                <div className="state">{c.state}</div>
+                <div className="status">
+                  <span data-status={c.status}>{c.status}</span>
+                </div>
+                <div className="date">
+                  <small>Incorporated </small>
+                  {date.format(new Date(c.date))}
+                </div>
+                <div className="capital">
+                  <small>Paid-up capital </small>
+                  {rupees.format(c.capital)}
+                </div>
+                <button
+                  type="button"
+                  className="bookmark"
+                  onClick={() => toggle(c.cin)}
+                  aria-label={(pinned ? 'Remove ' : 'Save ') + c.name + ' ' + c.cin}
+                  aria-pressed={pinned}
+                  title={pinned ? 'Remove from saved' : 'Save company'}
+                >
+                  <Bookmark size={19} fill={pinned ? 'currentColor' : 'none'} />
+                </button>
+              </li>
+            )
+          },
+        )}
       </ul>
     </div>
   )
